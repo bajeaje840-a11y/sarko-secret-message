@@ -16,10 +16,11 @@ async function deriveKey(pw, salt) {
 
 /* ---------- beautiful numeric code ----------
    Payload bytes are packed two at a time into one 5-digit number
-   (10000–75535), comma separated, six numbers per line — like the
-   video. First number 88888 marks the format, second number holds
+   (10000–75535), comma separated in ONE continuous plain flow —
+   no forced line breaks, no gaps; the box wraps it naturally.
+   First number 88888 marks the format, second number holds
    the exact byte length so padding never confuses decryption.   */
-const MARK = 88888, PER_LINE = 6;
+const MARK = 88888;
 
 function bytesToNumbers(bytes) {
   const nums = [MARK, bytes.length + 10000];
@@ -27,11 +28,7 @@ function bytesToNumbers(bytes) {
     const hi = bytes[i], lo = i + 1 < bytes.length ? bytes[i + 1] : 0;
     nums.push(hi * 256 + lo + 10000);
   }
-  const lines = [];
-  for (let i = 0; i < nums.length; i += PER_LINE) {
-    lines.push(nums.slice(i, i + PER_LINE).join(', '));
-  }
-  return lines.join(',\n');
+  return nums.join(', ') + ',';
 }
 
 function numbersToBytes(text) {
@@ -189,7 +186,7 @@ $('go').onclick = async () => {
     const out = mode === 'enc' ? await encrypt(text, pw) : await decrypt(text, pw);
     $('output').value = out;
     $('output').classList.toggle('numeric', mode === 'enc');
-    $('output').rows = mode === 'enc' ? Math.min(10, Math.max(4, out.split('\n').length + 1)) : 5;
+    $('output').rows = mode === 'enc' ? Math.min(12, Math.max(4, Math.ceil(out.length / 42) + 1)) : 5;
     $('outWrap').hidden = false;
     $('outWrap').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   } catch {
