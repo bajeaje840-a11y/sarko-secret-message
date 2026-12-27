@@ -1,0 +1,25 @@
+<!doctype html><html lang="bn" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sarko Secret Message</title><meta name="description" content="Password diye message encrypt / decrypt korun. Bangla, English — sob bhasha."><link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔐</text></svg>"><link rel="stylesheet" href="style.css"></head>
+<body><div class="bg"><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i></div>
+<main class="card">
+<header><div class="logo">🔐</div><div><h1>Sarko Secret</h1><p data-bn="পাসওয়ার্ড দিয়ে মেসেজ লুকাও, পাসওয়ার্ড দিয়েই খোলো" data-en="Lock a message with a password. Open it with the same.">পাসওয়ার্ড দিয়ে মেসেজ লুকাও, পাসওয়ার্ড দিয়েই খোলো</p></div>
+<div class="tools"><button id="lang" class="pill" aria-label="Language">EN</button><button id="theme" class="pill" aria-label="Theme">☀️</button></div></header>
+
+<div class="tabs" role="tablist"><button id="tabEnc" class="tab active">🔒 <span data-bn="এনক্রিপ্ট" data-en="Encrypt">এনক্রিপ্ট</span></button><button id="tabDec" class="tab">🔓 <span data-bn="ডিক্রিপ্ট" data-en="Decrypt">ডিক্রিপ্ট</span></button></div>
+
+<label data-bn="মেসেজ" data-en="Message">মেসেজ</label>
+<textarea id="input" rows="5" placeholder="এখানে লেখো… বাংলা / English / যেকোনো ভাষা 😊"></textarea>
+<div class="meta"><span id="count">0</span><button id="paste" class="mini" data-bn="পেস্ট" data-en="Paste">পেস্ট</button><button id="clear" class="mini" data-bn="মুছো" data-en="Clear">মুছো</button></div>
+
+<label data-bn="পাসওয়ার্ড" data-en="Password">পাসওয়ার্ড</label>
+<div class="pass"><input id="password" type="password" autocomplete="off" placeholder="••••••••"><button id="show" class="mini" aria-label="Show password">👁</button></div>
+<p class="hint" data-bn="যাকে পাঠাবে, তাকে এই পাসওয়ার্ডটাই আলাদাভাবে জানিয়ে দিও।" data-en="Tell the receiver this same password, separately.">যাকে পাঠাবে, তাকে এই পাসওয়ার্ডটাই আলাদাভাবে জানিয়ে দিও।</p>
+
+<button id="go" class="go">🔒 <span data-bn="এনক্রিপ্ট করো" data-en="Encrypt">এনক্রিপ্ট করো</span></button>
+<p id="error" class="error" role="alert"></p>
+
+<section id="outWrap" hidden><label data-bn="ফলাফল" data-en="Result">ফলাফল</label>
+<textarea id="output" rows="5" readonly></textarea>
+<div class="row"><button id="copy" class="btn">📋 <span data-bn="কপি করো" data-en="Copy">কপি করো</span></button><button id="share" class="btn ghost">↗ <span data-bn="শেয়ার" data-en="Share">শেয়ার</span></button><button id="swap" class="btn ghost">⇄ <span data-bn="উল্টে নাও" data-en="Use as input">উল্টে নাও</span></button></div></section>
+
+<footer><span data-bn="সবকিছু তোমার ব্রাউজারেই হয় — মেসেজ কোথাও পাঠানো হয় না।" data-en="Everything runs in your browser — nothing is sent anywhere.">সবকিছু তোমার ব্রাউজারেই হয় — মেসেজ কোথাও পাঠানো হয় না।</span><br><b>Sarko Elevate · Skill by Woalid</b></footer>
+</main><div id="toast"></div><script src="app.js"></script></body></html>
